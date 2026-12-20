@@ -9,6 +9,8 @@ import Events from "./pages/Events";
 import EventDetail from "./pages/EventDetail";
 import Team from "./pages/Team";
 import Contact from "./pages/Contact";
+import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
 import NotFound from "./pages/NotFound";
 
 const Admin = lazy(() => import("./pages/Admin"));
@@ -25,6 +27,8 @@ export default function App() {
               <Route path="events" element={<Events />} />
               <Route path="events/:id" element={<EventDetail />} />
               <Route path="team" element={<Team />} />
+              <Route path="blog" element={<Blog />} />
+              <Route path="blog/:id" element={<BlogPost />} />
               <Route path="contact" element={<Contact />} />
               <Route
                 path="admin"

@@ -1,14 +1,20 @@
 import { Link } from "react-router";
 import { ArrowRight, Users, Calendar, Clock3, Sparkles } from "lucide-react";
+import { posts } from "../data/posts";
 import { useData } from "../context/DataContext";
 import Container from "../components/ui/Container";
 import Button from "../components/ui/Button";
 import SectionHeading from "../components/ui/SectionHeading";
 import TypingHeadline from "../components/ui/TypingHeadline";
 import EventCard from "../components/shared/EventCard";
+import BlogPostCard from "../components/shared/BlogPostCard";
 
 export default function Home() {
   const { siteConfig, events, team } = useData();
+  const publishedPosts = posts
+    .filter((p) => p.status === "published")
+    .sort((a, b) => new Date(b.date) - new Date(a.date))
+    .slice(0, 2);
 
   const upcomingEvents = events
     .filter((e) => e.status === "upcoming")
@@ -168,6 +174,39 @@ export default function Home() {
                 aria-hidden="true"
                 className="group-hover:translate-x-0.5 transition-transform duration-150"
               />
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      {/* ── Latest posts preview ── */}
+      <section className="py-16 md:py-24 bg-transparent border-b border-rule">
+        <Container>
+          <SectionHeading
+            title="Latest from the Blog"
+            subtitle="Recent technical articles and workshop write-ups from the ACM MEC community."
+            align="center"
+          />
+          {publishedPosts.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {publishedPosts.map((post) => (
+                <BlogPostCard key={post.id} post={post} />
+              ))}
+            </div>
+          ) : (
+            <div className="py-12 text-center border border-rule rounded-md bg-paper-raised/50">
+              <p className="font-mono text-sm text-ink-muted">
+                No posts yet — check back soon.
+              </p>
+            </div>
+          )}
+          <div className="mt-8 text-center">
+            <Link
+              to="/blog"
+              className="inline-flex items-center gap-1.5 font-body text-sm font-medium text-indigo hover:text-[--color-indigo-hover] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-indigo focus:ring-offset-1 rounded group"
+            >
+              Read the blog
+              <span className="ml-0.5">→</span>
             </Link>
           </div>
         </Container>
